@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trupti Shelke — Portfolio</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --pink-1: #ffe9f2;
+        --pink-2: #ff8fc1;
+        --pink-3: #ff4f9f;
+        --white: #ffffff;
+        --muted: #6b5b6b;
+        --glass: rgba(255, 255, 255, 0.6);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        background: linear-gradient(180deg, var(--pink-1), #fff);
+        color: #2b1b2b;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+      }
+
+      /* Navbar */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 1200px;
+        background: var(--glass);
+        backdrop-filter: blur(10px);
+        border-radius: 50px;
+        display: flex;
+        justify-content: center;
+        padding: 10px 20px;
+        z-index: 999;
+        box-shadow: 0 8px 20px rgba(255, 79, 159, 0.15);
+      }
+      nav a {
+        color: #3b083b;
+        text-decoration: none;
+        font-weight: 600;
+        margin: 0 12px;
+        padding: 8px 16px;
+        border-radius: 40px;
+        transition: 0.3s;
+      }
+      nav a:hover {
+        background: var(--pink-3);
+        color: var(--white);
+      }
+
+      /* Header */
+      header {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        position: relative;
+      }
+      .hero {
+        max-width: 1200px;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 420px 1fr;
+        gap: 30px;
+        align-items: center;
+      }
+
+      /* Big Photo */
+      .photo-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .avatar {
+        width: 360px;
+        height: 360px;
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(255, 79, 159, 0.15);
+        border: 8px solid var(--white);
+        transform: rotate(-6deg);
+        transition: transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+      }
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .avatar:hover {
+        transform: rotate(0deg) scale(1.02);
+      }
+
+      /* Intro */
+      .intro {
+        padding: 20px 10px;
+      }
+      .name {
+        font-size: 2.6rem;
+        margin: 0 0 10px;
+        color: #3b083b;
+        letter-spacing: 0.5px;
+      }
+      .subtitle {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .bubble {
+        background: linear-gradient(
+          90deg,
+          var(--white),
+          rgba(255, 255, 255, 0.85)
+        );
+        padding: 10px 18px;
+        border-radius: 40px;
+        font-weight: 600;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+      }
+
+      p.lead {
+        color: var(--muted);
+        margin-top: 18px;
+        line-height: 1.6;
+      }
+
+      /* Quick links */
+      .links {
+        margin-top: 20px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        background: var(--pink-3);
+        color: var(--white);
+        padding: 10px 16px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 600;
+        box-shadow: 0 10px 30px rgba(255, 79, 159, 0.15);
+        border: none;
+      }
+      .btn.secondary {
+        background: transparent;
+        color: var(--pink-3);
+        border: 2px solid var(--pink-3);
+      }
+
+      /* Floating bubbles background */
+      .bubbles {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .bubble-shape {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.12;
+        filter: blur(20px);
+      }
+      .b1 {
+        width: 260px;
+        height: 260px;
+        left: -40px;
+        top: 10%;
+        background: var(--pink-2);
+      }
+      .b2 {
+        width: 160px;
+        height: 160px;
+        right: -30px;
+        top: 25%;
+        background: var(--pink-3);
+      }
+      .b3 {
+        width: 320px;
+        height: 320px;
+        left: 10%;
+        bottom: -80px;
+        background: #ffd2e8;
+      }
+
+      /* Sections */
+      section {
+        padding: 80px 20px;
+      }
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      h2.section-title {
+        display: inline-block;
+        background: var(--pink-3);
+        color: var(--white);
+        padding: 12px 22px;
+        border-radius: 40px;
+        margin: 0 0 24px;
+        font-size: 1.2rem;
+      }
+
+      /* Grid for cards */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+      }
+      .card {
+        background: var(--white);
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: 0 12px 30px rgba(91, 19, 49, 0.06);
+        transform: translateY(0);
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+      }
+      .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 24px 40px rgba(91, 19, 49, 0.08);
+      }
+      .card h3 {
+        margin: 0 0 8px;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      /* Projects specifics */
+      .project-links {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .pill {
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px dashed #ffd5eb;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      /* Certifications list */
+      .cert-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .cert-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .cert-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--pink-3);
+      }
+
+      /* Skills & Education */
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .chip {
+        background: linear-gradient(90deg, var(--pink-1), #fff);
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 79, 159, 0.12);
+      }
+
+      /* Contact form */
+      .contact-wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+      form.card {
+        padding: 22px;
+        background: linear-gradient(180deg, var(--white), #fff);
+      }
+      label {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 2px solid rgba(255, 79, 159, 0.12);
+        margin-top: 8px;
+        font-size: 0.95rem;
+      }
+      .send {
+        background: linear-gradient(90deg, var(--pink-3), var(--pink-2));
+        color: var(--white);
+        padding: 12px 16px;
+        border-radius: 12px;
+        border: none;
+        margin-top: 10px;
+        cursor: pointer;
+      }
+      .note {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      /* Footer */
+      footer {
+        padding: 28px 20px;
+        text-align: center;
+        color: var(--muted);
+      }
+
+      /* Animations */
+      @keyframes floaty {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-18px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+      .avatar,
+      .card {
+        animation: floaty 6s ease-in-out infinite;
+      }
+      .avatar {
+        animation-duration: 7s;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 20px;
+          text-align: center;
+        }
+        .avatar {
+          width: 240px;
+          height: 240px;
+          border-radius: 40px;
+        }
+        .contact-wrap {
+          grid-template-columns: 1fr;
+        }
+        nav {
+          flex-wrap: wrap;
+          padding: 10px;
+        }
+        nav a {
+          margin: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="bubbles" aria-hidden="true">
+      <div class="bubble-shape b1"></div>
+      <div class="bubble-shape b2"></div>
+      <div class="bubble-shape b3"></div>
+    </div>
+
+    <header>
+      <div class="hero container">
+        <div class="photo-wrap">
+          <div class="avatar">
+            <img src="/DSC_9759.JPG" alt="Trupti Shelke" />
+          </div>
+        </div>
+
+        <div class="intro">
+          <h1 class="name">Trupti Shelke</h1>
+          <div class="subtitle">
+            <span class="bubble">IT Engineer</span>
+            <span class="bubble">Web Developer</span>
+            <span class="bubble">Data Analyst</span>
+          </div>
+          <p class="lead">
+            A fresher IT engineer with a strong foundation in programming and
+            problem solving. Hands-on in web development and data analysis using
+            modern technologies. Proficient in Java, Python (basics), and SQL.
+          </p>
+
+          <div class="links">
+            <a class="btn" href="mailto:truptishelke110@gmail.com">Email Me</a>
+            <a
+              class="btn secondary"
+              href="https://linkedin.com/in/truptishelke21"
+              target="_blank"
+              >LinkedIn</a
+            >
+            <a
+              class="btn secondary"
+              href="https://github.com/TruptiShelke01"
+              target="_blank"
+              >GitHub</a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- About / Education / Skills -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About & Education</h2>
+        <div style="display: flex; gap: 20px; flex-wrap: wrap">
+          <div style="flex: 1; min-width: 260px">
+            <div class="card">
+              <h3>Profile</h3>
+              <p class="muted">
+                A fresher IT engineer with a strong foundation in programming
+                and problem-solving. Experienced with web development, data
+                analysis, and building end-to-end applications.
+              </p>
+              <h4 style="margin-top: 12px">Education</h4>
+              <p class="muted">
+                <strong>B.Tech (IT) Honours - Data Science</strong> — Sanjivani
+                College of Engineering (2022–2026) • CGPA 9.02
+              </p>
+            </div>
+          </div>
+
+          <div style="width: 360px; min-width: 260px">
+            <div class="card">
+              <h3>Skills</h3>
+              <div class="chips" style="margin-top: 12px">
+                <span class="chip">Java</span>
+                <span class="chip">Python (basics)</span>
+                <span class="chip">SQL</span>
+                <span class="chip">HTML / CSS / JS</span>
+                <span class="chip">Node.js / Express</span>
+                <span class="chip">MongoDB</span>
+                <span class="chip">Power BI</span>
+                <span class="chip">Git / GitHub</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>MediAlert — Smart Pill Reminder (Working On)</h3>
+            <p class="muted">
+              Developing an ML + IoT based smart pill reminder and dispenser
+              with audio alerts to help elderly and bedridden patients take
+              medicines on time. Features object detection and adaptive alerts.
+            </p>
+            <div class="project-links">
+              <span class="pill">ML</span>
+              <span class="pill">IoT</span>
+              <span class="pill">Python</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Dnyandeep Coaching Classes — Advertising Website</h3>
+            <p class="muted">
+              A web application for advertising and selling NEET, CET, and JEE
+              courses online. Built a user-friendly front-end with HTML/CSS/JS
+              and integrated payment with Razorpay. Backend powered by Node.js
+              and MongoDB.
+            </p>
+            <div class="project-links">
+              <a
+                class="pill"
+                href="https://dnyandeepclasses.netlify.app/"
+                target="_blank"
+                >Live Site</a
+              >
+              <span class="pill">Node.js</span>
+              <span class="pill">MongoDB</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Driver Drowsiness Detection</h3>
+            <p class="muted">
+              Trained a CNN model to detect driver drowsiness from live video
+              streams. The system raises alerts when eyes are closed or yawning
+              is detected for extended periods.
+            </p>
+            <div class="project-links">
+              <span class="pill">CNN</span>
+              <span class="pill">OpenCV</span>
+              <span class="pill">Python</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Other Work</h3>
+            <p class="muted">
+              Additional projects include small web apps, data analysis
+              notebooks (NumPy, Pandas, Matplotlib/Seaborn) and ETL demos in
+              Power BI.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications">
+      <div class="container">
+        <h2 class="section-title">Certificates & Training</h2>
+        <div class="card cert-list">
+          <div class="cert-item">
+            <div class="cert-dot"></div>
+            <div>
+              <strong
+                >Pragati Path To Future (Infosys Springboard) — Cohort 2</strong
+              >
+              <div class="muted">
+                Offline visit to Infosys Pune focused on behavioural skills
+              </div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-dot"></div>
+            <div>
+              <strong
+                >Japanese Language Proficiency Test (N5) — Qualified</strong
+              >
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-dot"></div>
+            <div>
+              <strong>Software Developer — PMKVY 4.0 (Skill India)</strong>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-dot"></div>
+            <div><strong>Advanced Microsoft Power BI — Coursera</strong></div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-dot"></div>
+            <div><strong>Python with Data Science — NPTEL</strong></div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-dot"></div>
+            <div>
+              <strong>Data Structures and Algorithms using Java — NPTEL</strong>
+            </div>
+          </div>
+          <div style="margin-top: 12px" class="muted">
+            Professional Training: Data Analytics at Godrej Infotech (6 Jan – 3
+            Mar). Learned data analysis techniques, visualization, ETL and Power
+            BI.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publications / Patent -->
+    <section id="publications">
+      <div class="container">
+        <h2 class="section-title">Publications & Patent</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Patent</h3>
+            <p class="muted">
+              Innovative dual purpose writing storage system for portable use.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Copyright</h3>
+            <p class="muted">
+              Machine Learning in Cybersecurity: Detecting and Preventing Cyber
+              Attacks.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-wrap">
+          <form id="contactForm" class="card" onsubmit="handleSubmit(event)">
+            <label for="name">Your name</label>
+            <input
+              id="name"
+              name="name"
+              required
+              placeholder="Enter your name"
+            />
+
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              placeholder="you@email.com"
+            />
+
+            <label for="message">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              required
+              placeholder="Write your message..."
+            ></textarea>
+
+            <button class="send" type="submit">Send Message</button>
+            <p id="formMsg" class="note" style="margin-top: 10px"></p>
+          </form>
+
+          <div class="card">
+            <h3>Get in touch</h3>
+            <p class="muted">Email: truptishelke110@gmail.com</p>
+            <p class="muted">
+              LinkedIn:
+              <a href="https://linkedin.com/in/truptishelke21" target="_blank"
+                >/in/truptishelke21</a
+              >
+            </p>
+            <p class="muted">
+              GitHub:
+              <a href="https://github.com/TruptiShelke01" target="_blank"
+                >TruptiShelke01</a
+              >
+            </p>
+            <div style="margin-top: 12px">
+              <a class="btn" href="/Trupti-Shelke_INFOSYS_IT_IS.pdf" download
+                >Download Resume</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>©</footer>
+  </body>
+</html>
